@@ -43,7 +43,13 @@ export function CodePreview({
       let currentSegment = '';
       let inString = false;
       const inComment = false;
-      
+      if(line.length === 0) return (<div key={lineIndex} className="table-row">
+        {showLineNumbers && (
+          <span className="table-cell text-right pr-4 select-none text-muted-foreground">{lineIndex + 1}</span>
+        )}
+        <span className="table-cell">&nbsp;</span>
+        </div>
+        )
       for (let i = 0; i < line.length; i++) {
         const char = line[i];
         const nextChar = line[i + 1];

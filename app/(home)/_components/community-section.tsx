@@ -1,6 +1,9 @@
 
+"use client";
+
 import { externalLinks } from "@/lib/constants";
-import { Github, MessageCircle, Users, BookOpen } from "lucide-react";
+import { Github, BookOpen } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface CommunityCardProps {
   icon: React.ReactNode;
@@ -9,6 +12,7 @@ interface CommunityCardProps {
   buttonText: string;
   buttonHref: string;
   color?: string;
+  index: number;
 }
 
 function CommunityCard({
@@ -18,73 +22,70 @@ function CommunityCard({
   buttonText,
   buttonHref,
   color = "bg-muted",
+  index,
 }: CommunityCardProps) {
   return (
-    <div className="glass-card rounded-lg p-6 transition-all duration-300 hover:shadow-md">
-      <div className={`inline-flex items-center justify-center p-3 ${color} rounded-full mb-4`}>
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="glass-panel rounded-xl p-8 transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-monarch-purple/10 border border-white/10 group"
+    >
+      <div className={`inline-flex items-center justify-center p-4 ${color} rounded-xl mb-6 transition-transform group-hover:scale-110 duration-300`}>
         {icon}
       </div>
-      <h3 className="text-xl font-semibold mb-2">{title}</h3>
-      <p className="text-muted-foreground mb-4">{description}</p>
+      <h3 className="text-2xl font-bold mb-3">{title}</h3>
+      <p className="text-muted-foreground mb-6 leading-relaxed">{description}</p>
       <a
         href={buttonHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center font-medium text-primary hover:text-primary/80 transition-colors"
+        className="inline-flex items-center font-medium text-primary hover:text-primary/80 transition-colors group-hover:translate-x-1 duration-300"
       >
         {buttonText} →
       </a>
-    </div>
+    </motion.div>
   );
 }
 
 export function CommunitySection() {
   return (
-    <section id="community" className="py-20">
-      <div className="container">
-        <div className="mb-12 text-center">
+    <section id="community" className="py-32 relative overflow-hidden">
+      <div className="absolute inset-0 bg-grid-pattern opacity-[0.02] pointer-events-none"></div>
+      <div className="container max-w-6xl mx-auto px-4 relative z-10">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-20 text-center"
+        >
           <h2 className="section-header font-bold mb-6">Join Our Community</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Get help, share ideas, and collaborate with other developers
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           <CommunityCard
-            icon={<Github className="h-6 w-6 text-foreground" />}
+            index={0}
+            icon={<Github className="h-8 w-8 text-foreground" />}
             title="GitHub"
-            description="Star the repo, report issues, and contribute to the codebase."
+            description="Star the repo, report issues, and contribute to the codebase. Join our growing community of developers."
             buttonText="View Repository"
             buttonHref={externalLinks.github}
-            color="bg-[#333]/10"
+            color="bg-white/10"
           />
 
-          {/* <CommunityCard
-            icon={<MessageCircle className="h-6 w-6 text-[#5865F2]" />}
-            title="Discord"
-            description="Join our Discord server to chat with the community and get help."
-            buttonText="Join Discord"
-            buttonHref="#"
-            color="bg-[#5865F2]/10"
-          /> */}
-
           <CommunityCard
-            icon={<BookOpen className="h-6 w-6 text-monarch-purple" />}
+            index={1}
+            icon={<BookOpen className="h-8 w-8 text-monarch-purple" />}
             title="Documentation"
-            description="Explore our comprehensive guides, tutorials, and API references."
+            description="Explore our comprehensive guides, tutorials, and API references to master Monarch ORM."
             buttonText="Read Docs"
             buttonHref="/docs"
             color="bg-monarch-purple/10"
           />
-
-          {/* <CommunityCard
-            icon={<Users className="h-6 w-6 text-monarch-blue" />}
-            title="Contributors"
-            description="Learn how to contribute to MonarchORM and help us improve."
-            buttonText="Contribution Guide"
-            buttonHref="#"
-            color="bg-monarch-blue/10"
-          /> */}
         </div>
       </div>
     </section>
