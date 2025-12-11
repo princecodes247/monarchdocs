@@ -1,16 +1,65 @@
 
-import { ReactNode } from "react";
+"use client";
+
+import { ReactNode, useRef, useState } from "react";
 
 function FeatureCard({ icon, title, description }: { icon: ReactNode, title: string, description: string }) {
+    const divRef = useRef<HTMLDivElement>(null);
+    const [isFocused, setIsFocused] = useState(false);
+    const [position, setPosition] = useState({ x: 0, y: 0 });
+    const [opacity, setOpacity] = useState(0);
+  
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!divRef.current) return;
+  
+      const div = divRef.current;
+      const rect = div.getBoundingClientRect();
+  
+      setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    };
+  
+    const handleFocus = () => {
+      setIsFocused(true);
+      setOpacity(1);
+    };
+  
+    const handleBlur = () => {
+      setIsFocused(false);
+      setOpacity(0);
+    };
+  
+    const handleMouseEnter = () => {
+      setOpacity(1);
+    };
+  
+    const handleMouseLeave = () => {
+      setOpacity(0);
+    };
+  
     return (
-      <div className="glass-panel p-6 rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-monarch-purple/20 hover:border-monarch-purple/30 group relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-monarch-purple/5 to-monarch-blue/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <div
+        ref={divRef}
+        onMouseMove={handleMouseMove}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        className="relative overflow-hidden rounded-xl border border-white/5 bg-white/5 px-8 py-10 shadow-2xl transition-all duration-300 hover:border-monarch-purple/10 hover:shadow-monarch-purple/10 group"
+      >
+        <div
+          className="pointer-events-none absolute -inset-px opacity-0 transition duration-300"
+          style={{
+            opacity,
+            background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(138, 43, 226, 0.15), transparent 40%)`,
+          }}
+        />
+        
         <div className="relative z-10">
-          <div className="feature-icon-wrapper mb-4 inline-flex p-3 rounded-lg bg-secondary/50 text-primary group-hover:text-white group-hover:bg-gradient-to-r group-hover:from-monarch-purple group-hover:to-monarch-blue transition-all duration-300">
+          <div className="mb-6 inline-flex p-3 rounded-xl bg-white/5 text-white border border-white/10 shadow-inner group-hover:scale-110 group-hover:bg-monarch-purple/10 transition-all duration-300">
             {icon}
           </div>
-          <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-glow transition-all">{title}</h3>
-          <p className="text-muted-foreground leading-relaxed">{description}</p>
+          <h3 className="text-xl font-bold mb-3 text-white group-hover:text-glow transition-all">{title}</h3>
+          <p className="text-muted-foreground leading-relaxed group-hover:text-white/80 transition-colors">{description}</p>
         </div>
       </div>
     );

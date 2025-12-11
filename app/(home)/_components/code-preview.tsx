@@ -162,7 +162,7 @@ export function CodePreview({
   };
 
   return (
-    <div className="relative group overflow-hidden rounded-lg border border-border bg-muted/40 backdrop-blur-sm shadow-lg hover:shadow-monarch-purple/10 transition-shadow">
+    <div className="relative group overflow-hidden rounded-lg-b bg-muted/40 backdrop-blur-sm shadow-lg hover:shadow-monarch-purple/10 transition-shadow">
       {title && (
         <div className="flex items-center justify-between px-4 py-2 border-b border-border/50 bg-muted">
           <span className="text-sm font-medium">{title}</span>

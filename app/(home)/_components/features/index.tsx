@@ -2,7 +2,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Shield, Zap, GitBranch } from "lucide-react";
 import { CodePreview } from "../code-preview";
 import { TracingBeam } from "@/components/ui/tracing-beam";
 import { motion } from "framer-motion";
@@ -16,6 +16,7 @@ interface FeatureSectionProps {
   imageOnRight?: boolean;
   index: number;
   badge: string;
+  icon: React.ReactNode;
 }
 
 function FeatureSection({
@@ -27,6 +28,7 @@ function FeatureSection({
   imageOnRight = false,
   index,
   badge,
+  icon,
 }: FeatureSectionProps) {
   return (
     <motion.div 
@@ -34,7 +36,7 @@ function FeatureSection({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.7, delay: 0.1 }}
-      className="py-32 relative"
+      className="py-24 relative"
     >
       {/* Connecting line for visual flow */}
       <div className={`absolute top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-monarch-purple/20 to-transparent left-1/2 -translate-x-1/2 hidden lg:block`}></div>
@@ -42,27 +44,27 @@ function FeatureSection({
       <div className={`container grid grid-cols-1 ${imageOnRight ? 'lg:grid-cols-[1fr_1fr]' : 'lg:grid-cols-[1fr_1fr]'} gap-12 lg:gap-24 items-center relative z-10`}>
         <div className={`space-y-8 ${imageOnRight ? 'lg:order-1' : 'lg:order-2'}`}>
           <div className="relative">
-            <div className="inline-flex items-center px-3 py-1 rounded-full border border-monarch-purple/30 bg-monarch-purple/10 text-monarch-purple text-sm font-medium mb-6 backdrop-blur-sm">
-              <Sparkles className="w-3 h-3 mr-2" />
-              {badge}
-            </div>
+            <div className="p-8 rounded-2xl border-white/5 backdrop-blur-sm">
+              <div className="inline-flex items-center px-3 py-1 rounded-full border border-white/20 bg-white/10 text-white text-sm font-medium mb-6 backdrop-blur-sm shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                {icon}
+                <span className="ml-2">{badge}</span>
+              </div>
+              
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+                <span className="hero-gradient-text text-glow">{title}</span>
+              </h2>
             
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-              <span className="hero-gradient-text text-glow">{title}</span>
-            </h2>
-            
-            <div className="glass-panel p-8 rounded-2xl border-white/5 bg-white/5 backdrop-blur-sm">
               <p className="text-xl text-white/90 leading-relaxed mb-4 font-light">{description}</p>
               
-              {details && (
+              {/* {details && (
                 <p className="text-muted-foreground leading-relaxed">{details}</p>
-              )}
+              )} */}
               
               {learnMoreLink && (
                 <div className="pt-6">
                   <a 
                     href={learnMoreLink} 
-                    className="inline-flex items-center text-monarch-purple hover:text-monarch-blue gap-2 font-medium transition-colors group"
+                    className="inline-flex items-center text-white hover:text-monarch-blue gap-2 font-medium transition-colors group"
                   >
                     Learn more
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -158,16 +160,16 @@ const migration = monarch.createMigration({
 });`;
 
   return (
-    <section id="features" className="relative bg-transparent py-20 overflow-hidden">
+    <section id="features" className="relative bg-transparent pt-0 py-20 overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 -z-10 stars-bg opacity-20"></div>
       <div className="absolute inset-0 -z-10 bg-grid-pattern opacity-[0.05]"></div>
       
       <div className="max-w-7xl mx-auto px-4 md:px-6">
-        {/* <TracingBeam className="px-6"> */}
         <FeatureSection
           index={0}
           badge="Type Safety"
+          icon={<Shield className="w-4 h-4" />}
           title="Type safety from schema to query results"
           description="Define your MongoDB schema once, get complete type safety everywhere."
           details="No more type errors at runtime despite using TypeScript. MonarchORM maintains complete type safety from schema definition to query results, providing accurate IntelliSense in your IDE and catching errors before they happen."
@@ -179,6 +181,7 @@ const migration = monarch.createMigration({
         <FeatureSection
           index={1}
           badge="Fluent API"
+          icon={<Zap className="w-4 h-4" />}
           title="Intuitive queries with zero compromises"
           description="Write MongoDB queries with confidence using autocompletion and validation."
           details="MonarchORM's fluent query builder provides autocomplete for operators and fields, catches errors at compile time, and maintains the full power of MongoDB's query capabilities without sacrificing flexibility."
@@ -190,6 +193,7 @@ const migration = monarch.createMigration({
         <FeatureSection
           index={2}
           badge="Migrations"
+          icon={<GitBranch className="w-4 h-4" />}
           title="Painless schema evolution"
           description="Evolve your database schema with confidence using type-safe migrations."
           details="MonarchORM provides tools to safely update schemas, validate existing data, and ensure backward compatibility, making migrations less painful and error-prone."
@@ -197,7 +201,6 @@ const migration = monarch.createMigration({
           codeSnippet={migrationSnippet}
           imageOnRight={false}
         />
-        {/* </TracingBeam> */}
       </div>
     </section>
   );

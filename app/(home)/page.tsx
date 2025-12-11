@@ -18,49 +18,52 @@ export default function HomePage() {
       
       <Features/>
       
-      <section className="container max-w-7xl mx-auto px-4 py-24 mb-32 relative">
-        <div className="absolute inset-0 bg-monarch-purple/5 blur-[100px] -z-10 rounded-full opacity-50"></div>
+
+      <section className="container max-w-7xl mx-auto px-4 py-32 relative">
+        <div className="absolute inset-0 bg-monarch-purple/5 blur-[100px] -z-10 rounded-full opacity-30"></div>
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="section-header mb-6">Why Developers Choose Monarch</h2>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+            <span className="hero-gradient-text text-glow">Why Developers Choose Monarch</span>
+          </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Built for modern applications that demand speed, safety, and developer experience.
           </p>
         </motion.div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
           <FeatureCard
-            icon={<Zap className="h-8 w-8 stroke-1" />}
+            icon={<Zap className="h-6 w-6" />}
             title="Lightning Fast"
             description="Optimized queries and efficient caching for blazing-fast performance that scales with your app."
           />
           <FeatureCard
-            icon={<Shield className="h-8 w-8 stroke-1" />}
+            icon={<Shield className="h-6 w-6" />}
             title="Type-Safe"
             description="End-to-end TypeScript support with static type checking for your MongoDB schemas and queries."
           />
           <FeatureCard
-            icon={<Code className="h-8 w-8 stroke-1" />}
+            icon={<Code className="h-6 w-6" />}
             title="Developer Friendly"
             description="Intuitive API designed for humans, with excellent IDE support and comprehensive documentation."
           />
           <FeatureCard
-            icon={<Database className="h-8 w-8 stroke-1" />}
+            icon={<Database className="h-6 w-6" />}
             title="Seamless Integration"
             description="Define complex schemas with ease, including nested objects, arrays, and relationships."
           />
           <FeatureCard
-            icon={<Sparkles className="h-8 w-8 stroke-1" />}
+            icon={<Sparkles className="h-6 w-6" />}
             title="Auto-completion"
             description="Enjoy intelligent auto-completion for your models, queries, and updates directly in your editor."
           />
           <FeatureCard
-            icon={<Rocket className="h-8 w-8 stroke-1" />}
+            icon={<Rocket className="h-6 w-6" />}
             title="Easy Migration"
             description="Seamlessly migrate from other ORMs or native drivers with our compatibility layer and tools."
           />
@@ -75,7 +78,9 @@ export default function HomePage() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="section-header mb-6">Unmatched Speed</h2>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+            <span className="hero-gradient-text text-glow">Unmatched Speed</span>
+          </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Monarch ORM outperforms other popular ODMs, providing lightning-fast query execution and minimal overhead.
           </p>
@@ -87,7 +92,7 @@ export default function HomePage() {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm font-medium">
                   <span>Monarch ORM</span>
-                  <span className="text-monarch-purple">100% Performance</span>
+                  <span className="text-white">100% Performance</span>
                 </div>
                 <div className="h-4 w-full bg-secondary/30 rounded-full overflow-hidden backdrop-blur-sm border border-white/5">
                   <motion.div 
@@ -156,7 +161,9 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="section-header mb-6">Monarch ORM vs. Others</h2>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+              <span className="hero-gradient-text text-glow">Monarch ORM vs. Others</span>
+            </h2>
             <p className="text-xl text-muted-foreground">See how we stack up against the competition.</p>
           </motion.div>
           
@@ -211,7 +218,9 @@ export default function HomePage() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="section-header tracking-tight text-5xl md:text-7xl mb-8">Ready to Build Faster?</h2>
+            <h2 className="text-5xl md:text-7xl font-bold tracking-tight mb-8">
+              <span className="hero-gradient-text text-glow">Ready to Build Faster?</span>
+            </h2>
             <p className="text-xl md:text-2xl mb-12 text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Try our ORM today and experience the difference. Whether you&apos;re migrating from another tool or starting fresh, you&apos;ll love the simplicity and speed.
             </p>
@@ -229,7 +238,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <CommunitySection/>
+      {/* <CommunitySection/> */}
       {/* Footer */}
       <Footer/>
     </main>

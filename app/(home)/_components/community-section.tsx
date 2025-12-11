@@ -60,7 +60,9 @@ export function CommunitySection() {
           viewport={{ once: true }}
           className="mb-20 text-center"
         >
-          <h2 className="section-header font-bold mb-6">Join Our Community</h2>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+            <span className="hero-gradient-text text-glow">Join Our Community</span>
+          </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Get help, share ideas, and collaborate with other developers
           </p>
